@@ -92,7 +92,7 @@ export default function ExperiencePage() {
                 Whether you&rsquo;re looking for a developer or collaborator, I&rsquo;d love to hear from you.
               </p>
               <Link
-                href="recipient@example.invalid"
+                href="mailto:recipient@example.invalid"
                 className="inline-flex items-center text-primary hover:underline">
                 Get in touch →
               </Link>
