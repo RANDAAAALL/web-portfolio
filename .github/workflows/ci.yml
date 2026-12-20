@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   verify:
-    name: lint / typecheck / build / audit
+    name: lint / typecheck / format / build / audit
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     # Pinned deliberately. `ubuntu-latest` migrates to Ubuntu 26.04 in November
@@ -64,9 +64,8 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          # Pinned via .bun-version, mirroring .nvmrc for Node.
-          # Bun 1.4.4 writes extra keys into bun.lock (hasInstallScript,
-          # libc) that older Bun versions drop again -- keeping one Bun
+          # Pinned via .bun-version, mirroring .nvmrc for Node, and matching
+          # `packageManager` in package.json (bun@1.5.0). Keeping one Bun
           # version on both sides stops the lockfile from flip-flopping.
           bun-version-file: ".bun-version"
 
@@ -85,6 +84,9 @@ jobs:
 
       - name: Typecheck
         run: bun run typecheck
+
+      - name: Check formatting
+        run: bun run format:check
 
       - name: Build
         run: bun run build

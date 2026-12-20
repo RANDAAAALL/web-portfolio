@@ -1,0 +1,34 @@
+# Bun runtime configuration.
+
+[run]
+
+# Run `next dev|build|start` under the real Node.js binary, never under Bun,
+# matching the pinned Node setup in .nvmrc / package.json engines.
+bun = false
+
+[fmt]
+printWidth = 120
+tabWidth = 2
+semi = true
+singleQuote = false
+trailingComma = "all"
+endOfLine = "auto"
+ignorePatterns = [
+  # Dependencies and generated output
+  "node_modules/",
+  ".next/",
+  "out/",
+  ".vercel/",
+  "coverage/",
+  ".playwright-mcp/",
+  "next-env.d.ts",
+  # Agent-managed files
+  "AGENTS.md",
+  # Lockfiles, static assets, docs, scripts and editor settings
+  "bun.lock",
+  "bun.lockb",
+  "public/",
+  ".vscode/",
+  "docs/",
+  "scripts/",
+]
