@@ -17,7 +17,10 @@ export default function LandingContainer() {
       </div>
       <aside className="closing-note">
         <h3>Let&rsquo;s Work Together</h3>
-        <p>I&rsquo;m always interested in new opportunities and exciting projects. Whether you&rsquo;re looking for a developer or collaborator, I&rsquo;d love to hear from you.</p>
+        <p>
+          I&rsquo;m always interested in new opportunities and exciting projects. Whether you&rsquo;re looking for a
+          developer or collaborator, I&rsquo;d love to hear from you.
+        </p>
       </aside>
     </section>
   );

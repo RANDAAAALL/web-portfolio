@@ -1,4 +1,3 @@
 export interface CategorySSGProps {
-    params: Promise<{ category: string }>;
+  params: Promise<{ category: string }>;
 }
-  

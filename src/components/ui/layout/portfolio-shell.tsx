@@ -11,12 +11,16 @@ import { ScrollSpotlight } from "@/components/ui/layout/scroll-spotlight";
 export function PortfolioShell({ children }: { children: ReactNode }) {
   return (
     <div className="portfolio-shell">
-      <a href="#main-content" className="skip-link">Skip to content</a>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <header className="portfolio-header">
         <Signature />
         <div className="identity-row">
           <div className="identity-details">
-            <h1 id="portfolio-name" tabIndex={-1}>Lester Andig</h1>
+            <h1 id="portfolio-name" tabIndex={-1}>
+              Lester Andig
+            </h1>
             <p className="identity-role">lstrndg</p>
           </div>
           <SocialLinks />
@@ -24,7 +28,9 @@ export function PortfolioShell({ children }: { children: ReactNode }) {
         <PageIntro pages={pageIntros} />
         <Navigation />
       </header>
-      <main id="main-content" tabIndex={-1}>{children}</main>
+      <main id="main-content" tabIndex={-1}>
+        {children}
+      </main>
       <Footer />
       <ScrollToTopButton />
       <ScrollSpotlight />

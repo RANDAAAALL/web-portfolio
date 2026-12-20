@@ -1,5 +1,5 @@
 export interface JournalPost {
-    id: number;
-    src: string;
-    alt: string;
-  }
+  id: number;
+  src: string;
+  alt: string;
+}

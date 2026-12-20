@@ -44,7 +44,7 @@ export const projects = [
       "Github REST API",
       "Lanyard API",
       "Discord API",
-      "dstn.to Profile API"
+      "dstn.to Profile API",
     ],
     timeCreated: "December 14, 2025",
     liveUrl: "https://back-benchers.app/",
@@ -101,18 +101,9 @@ export const projects = [
   {
     id: 4,
     title: "Personal Portfolio",
-    description:
-      "A personal portfolio website that showcases my projects, skills, and experience as a web developer.",
+    description: "A personal portfolio website that showcases my projects, skills, and experience as a web developer.",
     image: "/personal-portfolio-v3.png",
-    technologies: [
-      "Next.js",
-      "Typescript",
-      "TailwindCSS",
-      "Bun",
-      "Resend API",
-      "REST API",
-      "React-Hot-Toast",
-    ],
+    technologies: ["Next.js", "Typescript", "TailwindCSS", "Bun", "Resend API", "REST API", "React-Hot-Toast"],
     timeCreated: "October 3, 2025",
     githubUrl: "https://github.com/RANDAAAALL/web-portfolio",
     private: false,

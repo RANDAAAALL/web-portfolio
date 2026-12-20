@@ -75,12 +75,9 @@ export function ContactForm({ children }: ContactFormProps) {
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="max-h-[90dvh] overflow-y-auto bg-card sm:max-w-[500px]">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            Let&rsquo;s Work Together
-          </DialogTitle>
+          <DialogTitle className="flex items-center gap-2">Let&rsquo;s Work Together</DialogTitle>
           <DialogDescription>
-            I&rsquo;d love to hear from you. Send me a message and I&rsquo;ll
-            respond as soon as possible.
+            I&rsquo;d love to hear from you. Send me a message and I&rsquo;ll respond as soon as possible.
           </DialogDescription>
         </DialogHeader>
 
@@ -88,13 +85,7 @@ export function ContactForm({ children }: ContactFormProps) {
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="firstName">First name</Label>
-              <Input
-                id="firstName"
-                name="firstName"
-                placeholder="John"
-                maxLength={60}
-                required
-              />
+              <Input id="firstName" name="firstName" placeholder="John" maxLength={60} required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="lastName">Last name</Label>
@@ -104,25 +95,12 @@ export function ContactForm({ children }: ContactFormProps) {
 
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="john@example.com"
-              maxLength={254}
-              required
-            />
+            <Input id="email" name="email" type="email" placeholder="john@example.com" maxLength={254} required />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="subject">Subject</Label>
-            <Input
-              id="subject"
-              name="subject"
-              placeholder="Let's work together"
-              maxLength={200}
-              required
-            />
+            <Input id="subject" name="subject" placeholder="Let's work together" maxLength={200} required />
           </div>
 
           <div className="space-y-2">

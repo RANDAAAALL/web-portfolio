@@ -11,14 +11,18 @@ export function PageIntro({ pages }: { pages: Record<string, { title: string; de
 
   return (
     <div className="page-intro">
-      <h2 id="page-title" className="sr-only">{page.title}</h2>
+      <h2 id="page-title" className="sr-only">
+        {page.title}
+      </h2>
       <p key={pathname}>
         {words.map((word, index) => (
           <Fragment key={index}>
             {index > 0 ? " " : null}
             <span
               className="intro-word"
-              style={{ animationDelay: `calc(var(--intro-stagger-duration) * ${index / Math.max(words.length - 1, 1)})` }}
+              style={{
+                animationDelay: `calc(var(--intro-stagger-duration) * ${index / Math.max(words.length - 1, 1)})`,
+              }}
             >
               {word}
             </span>

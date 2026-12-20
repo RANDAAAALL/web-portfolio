@@ -273,9 +273,8 @@ body::before {
 }
 .intro-word {
   display: inline-block;
-  animation: intro-reveal
-    calc(var(--page-reveal-duration) - var(--intro-stagger-duration))
-    var(--page-reveal-easing) backwards;
+  animation: intro-reveal calc(var(--page-reveal-duration) - var(--intro-stagger-duration)) var(--page-reveal-easing)
+    backwards;
 }
 @keyframes intro-reveal {
   from {
@@ -466,8 +465,7 @@ body::before {
   border: 1px solid #292929;
 }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .portfolio-shell:has(.spotlight-entry)
-    :is(.portfolio-header, .portfolio-footer, .spotlight-entry, .closing-note) {
+  .portfolio-shell:has(.spotlight-entry) :is(.portfolio-header, .portfolio-footer, .spotlight-entry, .closing-note) {
     transition:
       opacity 180ms ease,
       filter 180ms ease,
@@ -475,40 +473,22 @@ body::before {
       border-color 150ms ease,
       background-color 150ms ease;
   }
-  .portfolio-shell:not([data-scroll-spotlight]):has(.spotlight-entry:hover)
-    .spotlight-entry:hover,
-  .portfolio-shell[data-scroll-spotlight]
-    .spotlight-entry[data-spotlight-active] {
+  .portfolio-shell:not([data-scroll-spotlight]):has(.spotlight-entry:hover) .spotlight-entry:hover,
+  .portfolio-shell[data-scroll-spotlight] .spotlight-entry[data-spotlight-active] {
     transition: none;
   }
   .portfolio-shell:not([data-scroll-spotlight]):has(.spotlight-entry:hover)
-    :is(
-      .portfolio-header,
-      .portfolio-footer,
-      .spotlight-entry:not(:hover),
-      .closing-note
-    ),
-  .portfolio-shell[data-scroll-spotlight]:has(
-      .spotlight-entry[data-spotlight-active]
-    )
-    :is(
-      .portfolio-header,
-      .portfolio-footer,
-      .spotlight-entry:not([data-spotlight-active]),
-      .closing-note
-    ) {
+    :is(.portfolio-header, .portfolio-footer, .spotlight-entry:not(:hover), .closing-note),
+  .portfolio-shell[data-scroll-spotlight]:has(.spotlight-entry[data-spotlight-active])
+    :is(.portfolio-header, .portfolio-footer, .spotlight-entry:not([data-spotlight-active]), .closing-note) {
     opacity: 0.35;
     filter: blur(1px);
   }
   :is(
       .portfolio-shell:not([data-scroll-spotlight]):has(.spotlight-entry:hover),
-      .portfolio-shell[data-scroll-spotlight]:has(
-          .spotlight-entry[data-spotlight-active]
-        )
+      .portfolio-shell[data-scroll-spotlight]:has(.spotlight-entry[data-spotlight-active])
     )
-    :is(.portfolio-header, .portfolio-footer, .spotlight-entry):has(
-      :focus-visible
-    ) {
+    :is(.portfolio-header, .portfolio-footer, .spotlight-entry):has(:focus-visible) {
     opacity: 1;
     filter: none;
   }
@@ -526,12 +506,8 @@ body::before {
     aspect-ratio: auto;
     transition: width 320ms cubic-bezier(0.2, 0.65, 0.3, 1);
   }
-  .portfolio-shell:not([data-scroll-spotlight])
-    .journal-entry:hover
-    .journal-preview,
-  .portfolio-shell[data-scroll-spotlight]
-    .journal-entry[data-spotlight-active]
-    .journal-preview {
+  .portfolio-shell:not([data-scroll-spotlight]) .journal-entry:hover .journal-preview,
+  .portfolio-shell[data-scroll-spotlight] .journal-entry[data-spotlight-active] .journal-preview {
     width: 100%;
   }
 }
@@ -693,30 +669,13 @@ body::before {
 .skip-link:focus {
   transform: none;
 }
-.route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ) {
+.route-enter :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note) {
   animation: row-enter 500ms var(--page-reveal-easing) backwards;
-  animation-delay: calc(
-    var(--content-reveal-delay) + var(--row-step, 0) * 110ms
-  );
+  animation-delay: calc(var(--content-reveal-delay) + var(--row-step, 0) * 110ms);
 }
 /* A focused row stays visible without resetting its entrance animation. */
 .route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ):focus-within {
+  :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note):focus-within {
   opacity: 1 !important;
   transform: none !important;
 }
@@ -725,135 +684,53 @@ body::before {
   animation: none;
 }
 .route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ):nth-child(2) {
+  :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note):nth-child(2) {
   --row-step: 1;
 }
 .route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ):nth-child(3) {
+  :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note):nth-child(3) {
   --row-step: 2;
 }
 .route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ):nth-child(4) {
+  :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note):nth-child(4) {
   --row-step: 3;
 }
 .route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ):nth-child(5) {
+  :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note):nth-child(5) {
   --row-step: 4;
 }
 .route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ):nth-child(6) {
+  :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note):nth-child(6) {
   --row-step: 5;
 }
 .route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ):nth-child(7) {
+  :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note):nth-child(7) {
   --row-step: 6;
 }
 .route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ):nth-child(8) {
+  :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note):nth-child(8) {
   --row-step: 7;
 }
 .route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ):nth-child(9) {
+  :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note):nth-child(9) {
   --row-step: 8;
 }
 .route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ):nth-child(10) {
+  :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note):nth-child(10) {
   --row-step: 9;
 }
 .route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ):nth-child(11) {
+  :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note):nth-child(11) {
   --row-step: 10;
 }
 .route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ):nth-child(12) {
+  :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note):nth-child(12) {
   --row-step: 11;
 }
 .route-enter
-  :is(
-    .experience-row,
-    .project-entry,
-    .gallery-trigger,
-    .journal-entry,
-    .stack-group,
-    .closing-note
-  ):nth-child(n + 13) {
+  :is(.experience-row, .project-entry, .gallery-trigger, .journal-entry, .stack-group, .closing-note):nth-child(
+    n + 13
+  ) {
   --row-step: 12;
 }
 @keyframes row-enter {

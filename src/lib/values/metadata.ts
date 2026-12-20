@@ -85,9 +85,11 @@ export const metadataInfos = {
     title: "Lester Andig",
     description:
       "Portfolio of Lester Andig - Web Developer specializing in React, Next.js, and modern web technologies",
-    images: [{
-      url: "/lester-social-preview.png",
-      alt: "Lester Andig's signature centered above his name on a dark background",
-    }],
+    images: [
+      {
+        url: "/lester-social-preview.png",
+        alt: "Lester Andig's signature centered above his name on a dark background",
+      },
+    ],
   },
 };

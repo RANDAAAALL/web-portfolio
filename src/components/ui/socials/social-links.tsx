@@ -10,7 +10,9 @@ export function SocialLinks() {
         <ContactForm>
           <button type="button" className="expand-action" aria-label="Get in touch">
             <Send size={16} aria-hidden="true" />
-            <span className="action-label" aria-hidden="true">get in touch</span>
+            <span className="action-label" aria-hidden="true">
+              get in touch
+            </span>
           </button>
         </ContactForm>
         <DownloadCVButton />

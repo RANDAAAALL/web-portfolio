@@ -10,8 +10,12 @@ export default function JournalCategoryContainer({ category }: JournalCategoryCl
   const title = formatCategoryName(category);
   return (
     <section aria-labelledby="page-title">
-      <Link href="/journal" className="text-link back-link"><ArrowLeft size={13} aria-hidden="true" /> back to journal</Link>
-      <ImageGallery items={posts.map((post, index) => ({ src: post.src, alt: post.alt, title: `${title} · ${index + 1}` }))} />
+      <Link href="/journal" className="text-link back-link">
+        <ArrowLeft size={13} aria-hidden="true" /> back to journal
+      </Link>
+      <ImageGallery
+        items={posts.map((post, index) => ({ src: post.src, alt: post.alt, title: `${title} · ${index + 1}` }))}
+      />
     </section>
   );
 }

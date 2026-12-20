@@ -5,9 +5,7 @@ import { journalPosts } from "@/lib/values/journal";
 import { formatCategoryName } from "@/lib/helper/format-category-name";
 import { metadataInfos } from "@/lib/values/metadata";
 
-export async function generateMetadata({
-  params,
-}: CategorySSGProps): Promise<Metadata> {
+export async function generateMetadata({ params }: CategorySSGProps): Promise<Metadata> {
   const category = (await params).category as keyof typeof journalPosts;
   const formattedName = formatCategoryName(category);
 
@@ -19,9 +17,7 @@ export async function generateStaticParams() {
   return categories.map((category) => ({ category }));
 }
 
-export default async function JournalCategoryPage({
-  params,
-}: CategorySSGProps) {
+export default async function JournalCategoryPage({ params }: CategorySSGProps) {
   const category = (await params).category as keyof typeof journalPosts;
 
   return <JournalCategoryContainer category={category} />;

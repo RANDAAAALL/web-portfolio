@@ -20,8 +20,8 @@ function serverSnapshot() {
 export function ScrollToTopButton() {
   const pathname = usePathname();
   const isScrolled = useSyncExternalStore(subscribeToScroll, isPastHeader, serverSnapshot);
-  const isSupportedPage = ["/projects", "/certificates", "/journal", "/tech-stack"].includes(pathname)
-    || pathname.startsWith("/journal/");
+  const isSupportedPage =
+    ["/projects", "/certificates", "/journal", "/tech-stack"].includes(pathname) || pathname.startsWith("/journal/");
 
   if (!isSupportedPage || !isScrolled) return null;
 

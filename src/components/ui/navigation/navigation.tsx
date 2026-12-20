@@ -9,7 +9,11 @@ export function Navigation() {
     <nav aria-label="Main navigation" className="portfolio-nav">
       {navigation.map(({ name, href }) => {
         const active = href === "/" ? pathname === href : pathname.startsWith(href);
-        return <Link key={href} href={href} aria-current={active ? "page" : undefined}>{name.toLowerCase()}</Link>;
+        return (
+          <Link key={href} href={href} aria-current={active ? "page" : undefined}>
+            {name.toLowerCase()}
+          </Link>
+        );
       })}
     </nav>
   );

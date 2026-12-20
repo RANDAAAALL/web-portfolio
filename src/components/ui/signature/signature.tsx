@@ -36,14 +36,20 @@ export function Signature() {
     const start = () => {
       if (started || finished) return;
       started = true;
-      if (motion.matches || !source.naturalWidth) { finish(); return; }
+      if (motion.matches || !source.naturalWidth) {
+        finish();
+        return;
+      }
 
       const sample = document.createElement("canvas");
       sample.width = WIDTH * 2;
       sample.height = HEIGHT * 2;
       const sampler = sample.getContext("2d", { willReadFrequently: true });
       const context = canvas.getContext("2d");
-      if (!sampler || !context) { finish(); return; }
+      if (!sampler || !context) {
+        finish();
+        return;
+      }
 
       try {
         sampler.drawImage(source, 0, 0, sample.width, sample.height);
@@ -56,14 +62,17 @@ export function Signature() {
             particles.push({
               x: x / 2,
               y: y / 2,
-              dx: ((index * 47 % 101) / 100 - 0.3) * 48,
-              dy: ((index * 31 % 103) / 102 - 0.5) * 32,
-              size: 0.75 + (index * 13 % 17) / 32,
-              delay: x / sample.width * 0.3,
+              dx: (((index * 47) % 101) / 100 - 0.3) * 48,
+              dy: (((index * 31) % 103) / 102 - 0.5) * 32,
+              size: 0.75 + ((index * 13) % 17) / 32,
+              delay: (x / sample.width) * 0.3,
             });
           }
         }
-        if (!particles.length) { finish(); return; }
+        if (!particles.length) {
+          finish();
+          return;
+        }
 
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = WIDTH * ratio;
@@ -84,7 +93,12 @@ export function Signature() {
             const progress = Math.min(1, Math.max(0, (time - particle.delay) / 0.65));
             const drift = Math.pow(1 - progress, 3);
             context.globalAlpha = Math.min(1, progress * 6);
-            context.fillRect(particle.x + particle.dx * drift, particle.y + particle.dy * drift, particle.size, particle.size);
+            context.fillRect(
+              particle.x + particle.dx * drift,
+              particle.y + particle.dy * drift,
+              particle.size,
+              particle.size,
+            );
           }
           // Finish revealing the SVG before the particle layer clears to avoid a final flicker.
           canvas.style.opacity = String(1 - settle);
@@ -100,7 +114,10 @@ export function Signature() {
 
     const scheduleStart = () => {
       if (started || finished || startTimer) return;
-      if (motion.matches || !source.naturalWidth) { finish(); return; }
+      if (motion.matches || !source.naturalWidth) {
+        finish();
+        return;
+      }
       container.dataset.signatureState = "pending";
       source.style.opacity = "0";
       startTimer = window.setTimeout(() => {
@@ -108,7 +125,9 @@ export function Signature() {
         start();
       }, START_DELAY);
     };
-    const onMotionChange = () => { if (motion.matches) finish(); };
+    const onMotionChange = () => {
+      if (motion.matches) finish();
+    };
     motion.addEventListener("change", onMotionChange);
     source.addEventListener("load", scheduleStart, { once: true });
     source.addEventListener("error", finish, { once: true });
@@ -126,7 +145,15 @@ export function Signature() {
 
   return (
     <div className="signature" ref={containerRef}>
-      <Image ref={imageRef} className="signature-art" src="/lester-signature.svg" alt="Lester Andig's signature" width={650} height={200} priority />
+      <Image
+        ref={imageRef}
+        className="signature-art"
+        src="/lester-signature.svg"
+        alt="Lester Andig's signature"
+        width={650}
+        height={200}
+        priority
+      />
       <canvas ref={canvasRef} className="signature-particles" width={WIDTH} height={HEIGHT} aria-hidden="true" />
     </div>
   );

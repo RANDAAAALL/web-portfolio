@@ -1,4 +1,3 @@
 export interface ContactFormProps {
-    children: React.ReactNode
+  children: React.ReactNode;
 }
-
