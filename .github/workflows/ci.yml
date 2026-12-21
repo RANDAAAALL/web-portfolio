@@ -15,7 +15,8 @@ concurrency:
 
 jobs:
   verify:
-    name: lint / typecheck / format / build / audit
+    # Vercel requires this exact job name before promoting production deployments.
+    name: lint / typecheck / build / audit
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     # Pinned deliberately. `ubuntu-latest` migrates to Ubuntu 26.04 in November
