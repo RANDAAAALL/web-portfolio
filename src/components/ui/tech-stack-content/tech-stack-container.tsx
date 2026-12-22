@@ -1,4 +1,16 @@
 import { techStack } from "@/lib/values/tech-stack";
+import type { LucideIcon } from "lucide-react";
+
+function StackIcon({ icon: Icon }: { icon: LucideIcon | { path: string; viewBox?: string } }) {
+  const size = 16;
+  if (!("path" in Icon)) return <Icon size={size} aria-hidden="true" />;
+
+  return (
+    <svg width={size} height={size} viewBox={Icon.viewBox ?? "0 0 24 24"} fill="currentColor" aria-hidden="true">
+      <path d={Icon.path} />
+    </svg>
+  );
+}
 
 export default function TechStackContainer() {
   return (
@@ -7,9 +19,9 @@ export default function TechStackContainer() {
         <section key={category} className="stack-group spotlight-entry" aria-label={category}>
           <h3 className="group-label">{category.toLowerCase()}</h3>
           <div className="stack-grid">
-            {technologies.map(({ name, description, icon: Icon }) => (
+            {technologies.map(({ name, description, icon }) => (
               <div key={name} className="stack-item">
-                <Icon size={16} aria-hidden="true" />
+                <StackIcon icon={icon} />
                 <div>
                   <h4 className="item-title">{name}</h4>
                   <p className="item-meta">{description}</p>
