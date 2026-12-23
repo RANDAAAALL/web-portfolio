@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JournalCategoryContainer from "@/components/ui/journal-content/journal-category-container";
 import { journalCategories } from "@/lib/values/journal";
-import { metadataInfos } from "@/lib/values/metadata";
+import { pageMetadata } from "@/lib/values/metadata";
 
 type CategoryPageProps = { params: Promise<{ category: string }> };
 
@@ -21,7 +21,7 @@ async function getCategory({ params }: CategoryPageProps) {
 
 export async function generateMetadata(props: CategoryPageProps): Promise<Metadata> {
   const { title } = await getCategory(props);
-  return metadataInfos.titles.pages.journal(title);
+  return pageMetadata.journal(title);
 }
 
 export default async function JournalCategoryPage(props: CategoryPageProps) {

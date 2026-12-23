@@ -2,8 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { Fragment } from "react";
+import type { PageIntros } from "@/lib/values/page-intros";
 
-export function PageIntro({ pages }: { pages: Record<string, { title: string; description: string }> }) {
+export function PageIntro({ pages }: { pages: PageIntros }) {
   const pathname = usePathname();
   const page = pages[pathname];
   if (!page) return null;

@@ -1,8 +1,8 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import JournalContainer from "@/components/ui/journal-content/journal-container";
-import { metadataInfos } from "@/lib/values/metadata";
+import { pageMetadata } from "@/lib/values/metadata";
 
-export const metadata: Metadata = metadataInfos.titles.pages.journal();
+export const metadata: Metadata = pageMetadata.journal();
 
 export default function JournalPage() {
   return <JournalContainer />;

@@ -6,7 +6,7 @@ import "./globals.css";
 import { Suspense } from "react";
 import { PortfolioShell } from "@/components/ui/layout/portfolio-shell";
 import ToasterClient from "@/components/ui/toast/toast-client";
-import { metadataInfos } from "@/lib/values/metadata";
+import { siteMetadata } from "@/lib/values/metadata";
 
 const openSans = localFont({
   src: "../../public/fonts/OpenSans-variable.ttf",
@@ -15,17 +15,7 @@ const openSans = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: metadataInfos.metaDatabase,
-  title: metadataInfos.titles.defaults,
-  description: metadataInfos.mainDescription,
-  keywords: metadataInfos.keywords,
-  creator: metadataInfos.creator,
-  robots: metadataInfos.robots as Metadata["robots"],
-  icons: metadataInfos.icons,
-  openGraph: metadataInfos.openGraph,
-  twitter: metadataInfos.twitter,
-};
+export const metadata: Metadata = siteMetadata;
 
 export default function RootLayout({
   children,

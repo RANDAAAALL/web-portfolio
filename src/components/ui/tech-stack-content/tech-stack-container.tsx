@@ -1,3 +1,4 @@
+import { ClosingNote } from "@/components/ui/closing-note";
 import { techStack } from "@/lib/values/tech-stack";
 import type { LucideIcon } from "lucide-react";
 
@@ -31,14 +32,11 @@ export default function TechStackContainer() {
           </div>
         </section>
       ))}
-      <aside className="closing-note">
-        <h3>Always Learning</h3>
-        <p>
-          Technology evolves rapidly, and I&rsquo;m committed to continuous learning. I regularly explore new
-          frameworks, languages, and tools to stay current with industry trends and best practices. Currently diving
-          deep into systems programming and exploring the intersection of web development and machine learning.
-        </p>
-      </aside>
+      <ClosingNote title="Always Learning">
+        Technology evolves rapidly, and I&rsquo;m committed to continuous learning. I regularly explore new frameworks,
+        languages, and tools to stay current with industry trends and best practices. Currently diving deep into systems
+        programming and exploring the intersection of web development and machine learning.
+      </ClosingNote>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { ClosingNote } from "@/components/ui/closing-note";
 import { experiences } from "@/lib/values/experiences";
 
 export default function LandingContainer() {
@@ -15,13 +16,10 @@ export default function LandingContainer() {
           </article>
         ))}
       </div>
-      <aside className="closing-note">
-        <h3>Let&rsquo;s Work Together</h3>
-        <p>
-          I&rsquo;m always interested in new opportunities and exciting projects. Whether you&rsquo;re looking for a
-          developer or collaborator, I&rsquo;d love to hear from you.
-        </p>
-      </aside>
+      <ClosingNote title="Let&rsquo;s Work Together">
+        I&rsquo;m always interested in new opportunities and exciting projects. Whether you&rsquo;re looking for a
+        developer or collaborator, I&rsquo;d love to hear from you.
+      </ClosingNote>
     </section>
   );
 }

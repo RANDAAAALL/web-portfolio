@@ -1,8 +1,8 @@
 import CertificatesContainer from "@/components/ui/certificates-content/certificates-container";
-import { metadataInfos } from "@/lib/values/metadata";
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/values/metadata";
+import type { Metadata } from "next";
 
-export const metadata: Metadata = metadataInfos.titles.pages.certificates;
+export const metadata: Metadata = pageMetadata.certificates;
 
 export default function Certificates() {
   return <CertificatesContainer />;
