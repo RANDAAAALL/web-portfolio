@@ -1,44 +1,19 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+
+import { useRef, useState } from "react";
 import Image from "next/image";
-import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { useGalleryNavigation } from "./use-gallery-navigation";
 
 type GalleryItem = { src: string; alt: string; title: string; subtitle?: string };
 
 function GalleryViewer({ items, startIndex }: { items: GalleryItem[]; startIndex: number }) {
-  const [viewport, carousel] = useEmblaCarousel({ loop: true, startIndex });
-  const [index, setIndex] = useState(startIndex);
-  const [keyboardNavigation, setKeyboardNavigation] = useState(false);
-  const previousButton = useRef<HTMLButtonElement>(null);
-  const nextButton = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!carousel) return;
-    const onSelect = () => setIndex(carousel.selectedScrollSnap());
-    carousel.on("select", onSelect);
-    return () => {
-      carousel.off("select", onSelect);
-    };
-  }, [carousel]);
+  const { viewport, index, handleKeyDown, keyboardNavigation, handlePointerMove, previousButton, nextButton } =
+    useGalleryNavigation(startIndex);
 
   return (
-    <div
-      onKeyDown={(event) => {
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          setKeyboardNavigation(true);
-          previousButton.current?.focus({ preventScroll: true });
-          carousel?.scrollPrev(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-        }
-        if (event.key === "ArrowRight") {
-          event.preventDefault();
-          setKeyboardNavigation(true);
-          nextButton.current?.focus({ preventScroll: true });
-          carousel?.scrollNext(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-        }
-      }}
-    >
+    <div onKeyDown={handleKeyDown}>
       <DialogTitle className="pr-8 text-sm leading-6">{items[index].title}</DialogTitle>
       <DialogDescription className="sr-only">
         Image viewer. Use the left and right arrow keys to browse. Press Escape to close.
@@ -62,26 +37,16 @@ function GalleryViewer({ items, startIndex }: { items: GalleryItem[]; startIndex
       <div
         className="gallery-controls"
         data-keyboard-navigation={keyboardNavigation || undefined}
-        onPointerMove={() => setKeyboardNavigation(false)}
+        onPointerMove={handlePointerMove}
       >
-        <button
-          ref={previousButton}
-          type="button"
-          aria-label="Previous image"
-          onClick={() => carousel?.scrollPrev(window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
-        >
+        <button type="button" aria-label="Previous image" {...previousButton}>
           <ArrowLeft size={18} />
         </button>
         <p className="gallery-caption" aria-live="polite">
           {index + 1} / {items.length}
           {items[index].subtitle && <span className="block">{items[index].subtitle}</span>}
         </p>
-        <button
-          ref={nextButton}
-          type="button"
-          aria-label="Next image"
-          onClick={() => carousel?.scrollNext(window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
-        >
+        <button type="button" aria-label="Next image" {...nextButton}>
           <ArrowRight size={18} />
         </button>
       </div>

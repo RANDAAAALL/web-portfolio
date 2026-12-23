@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
+import { reducedMotionQuery } from "@/lib/helper/reduced-motion";
 
 function subscribeToScroll(onChange: () => void) {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -35,7 +36,7 @@ export function ScrollToTopButton() {
         document.getElementById("portfolio-name")?.focus({ preventScroll: true });
         window.scrollTo({
           top: 0,
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+          behavior: reducedMotionQuery().matches ? "instant" : "smooth",
         });
       }}
     >
