@@ -1,4 +1,5 @@
 import { contactLimits, type ContactMessage } from "@/lib/api/contact-contract";
+import { isRecord } from "@/lib/helper/is-record";
 
 const EMAIL_PATTERN = /^[^\s@,;:<>()[\]\\"]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 const MAX_NAME_LENGTH = contactLimits.namePart * 2 + 1;
@@ -7,10 +8,6 @@ function readField(value: unknown, maxLength: number) {
   if (typeof value !== "string") return null;
   const text = value.trim();
   return text && text.length <= maxLength ? text : null;
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 export function parseContactMessage(body: unknown): ContactMessage | null {

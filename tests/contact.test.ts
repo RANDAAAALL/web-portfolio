@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { parseContactMessage } from "../src/app/api/send-email/validation";
+import { ApiError } from "../src/lib/api/client";
+import { contactApi } from "../src/lib/api/contact";
 import { contactLimits } from "../src/lib/api/contact-contract";
 import { renderContactEmail } from "../src/lib/helper/render-contact-email";
 import { rateLimitResponse } from "../src/lib/redis/rate-limit-response";
@@ -38,4 +40,32 @@ test("retry after the last blocked limit resets, ignoring successful limits", (t
   assert.equal(rateLimitResponse(allowed), null);
   assert.equal(rateLimitResponse(allowed, blocked)?.headers.get("Retry-After"), "12");
   assert.equal(rateLimitResponse(blocked, { success: false, reset: 21000 })?.headers.get("Retry-After"), "20");
+});
+
+test("the contact client posts JSON and validates the receipt", async (t) => {
+  const receipt = { payload: { id: "test-id" } };
+  t.mock.method(globalThis, "fetch", async (path: string, options: RequestInit) => {
+    assert.equal(path, "/api/send-email");
+    assert.equal(options.method, "POST");
+    assert.equal(options.body, JSON.stringify(message));
+    return Response.json(receipt);
+  });
+  assert.deepEqual(await contactApi.sendMessage(message), receipt);
+});
+
+test("the contact client rejects malformed success responses", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => new Response("<html>Unexpected page</html>"));
+  await assert.rejects(contactApi.sendMessage(message), ApiError);
+});
+
+test("the contact client preserves the API error and retry delay", async (t) => {
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ errorMessage: "Slow down" }, { status: 429, headers: { "Retry-After": "12" } }),
+  );
+  await assert.rejects(contactApi.sendMessage(message), {
+    name: "ApiError",
+    message: "Slow down",
+    status: 429,
+    retryAfterSeconds: 12,
+  });
 });
