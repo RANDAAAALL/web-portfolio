@@ -1,30 +1,4 @@
 export const projects = [
-  // {
-  //   id: 1,
-  //   title: "MangoLeaf AI",
-  //   description:
-  //     "MangoLeaf AI is a capstone project and offline-first progressive web application designed to support future Filipino Dabawenyo mango farmers in identifying possible diseases in mango leaves and fruit. It uses TensorFlow.js for browser-based classification, IndexedDB for local scan storage, and Supabase to sync records when connectivity is available.",
-  //   image: "/mangoleaf-ai.png",
-  //   technologies: [
-  //     "Next.js",
-  //     "React",
-  //     "TypeScript",
-  //     "Tailwind CSS",
-  //     "Bun",
-  //     "Python",
-  //     "Jupyter Notebook",
-  //     "Tensorflow.js",
-  //     "MobileNetV3-Large",
-  //     "Dexie.js",
-  //     "IndexedDB",
-  //     "Supabase",
-  //     "PWA Serwist Service Worker",
-  //   ],
-  //   timeCreated: "July 18, 2026",
-  //   liveUrl: "https://mangoleafai.vercel.app/",
-  //   githubUrl: "",
-  //   private: true,
-  // },
   {
     id: 1,
     title: "Back Benchers",

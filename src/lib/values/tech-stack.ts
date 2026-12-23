@@ -41,8 +41,6 @@ export const techStack = {
       description: "Powerful data fetching and state management library for React",
       icon: siReactquery,
     },
-    // { name: "React Native", description: "Mobile app framework", icon: Smartphone },
-    // { name: "Expo", description: "React Native toolchain for rapid development", icon: Zap },
     { name: "Tailwind CSS", description: "Utility-first CSS framework", icon: siTailwindcss },
   ],
   Backend: [
@@ -75,7 +73,5 @@ export const techStack = {
       icon: t3Code,
     },
     { name: "Java", description: "Object-oriented programming language", icon: Coffee },
-    // { name: "C++", description: "General-purpose programming language", icon: Code },
-    // { name: "Android Studio", description: "Integrated development environment for Android app development", icon: Smartphone },
   ],
 };
