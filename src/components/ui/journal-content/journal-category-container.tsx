@@ -1,13 +1,10 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ImageGallery } from "@/components/ui/gallery/image-gallery";
-import { journalPosts } from "@/lib/values/journal";
-import { JournalCategoryClientProps } from "@/lib/interface/journal-category-client-props";
-import { formatCategoryName } from "@/lib/helper/format-category-name";
+import type { JournalCategory } from "@/lib/values/journal";
 
-export default function JournalCategoryContainer({ category }: JournalCategoryClientProps) {
-  const posts = journalPosts[category] || [];
-  const title = formatCategoryName(category);
+export default function JournalCategoryContainer({ category }: { category: JournalCategory }) {
+  const { posts, title } = category;
   return (
     <section aria-labelledby="page-title">
       <Link href="/journal" className="text-link back-link">

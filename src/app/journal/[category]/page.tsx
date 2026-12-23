@@ -1,24 +1,29 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import JournalCategoryContainer from "@/components/ui/journal-content/journal-category-container";
-import { CategorySSGProps } from "@/lib/interface/category-ssg-props";
-import { journalPosts } from "@/lib/values/journal";
-import { formatCategoryName } from "@/lib/helper/format-category-name";
+import { journalCategories } from "@/lib/values/journal";
 import { metadataInfos } from "@/lib/values/metadata";
 
-export async function generateMetadata({ params }: CategorySSGProps): Promise<Metadata> {
-  const category = (await params).category as keyof typeof journalPosts;
-  const formattedName = formatCategoryName(category);
+type CategoryPageProps = { params: Promise<{ category: string }> };
 
-  return metadataInfos.titles.pages.journal(formattedName);
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return journalCategories.map(({ slug }) => ({ category: slug }));
 }
 
-export async function generateStaticParams() {
-  const categories = Object.keys(journalPosts) as (keyof typeof journalPosts)[];
-  return categories.map((category) => ({ category }));
+async function getCategory({ params }: CategoryPageProps) {
+  const { category: slug } = await params;
+  const category = journalCategories.find((entry) => entry.slug === slug);
+  if (!category) notFound();
+  return category;
 }
 
-export default async function JournalCategoryPage({ params }: CategorySSGProps) {
-  const category = (await params).category as keyof typeof journalPosts;
+export async function generateMetadata(props: CategoryPageProps): Promise<Metadata> {
+  const { title } = await getCategory(props);
+  return metadataInfos.titles.pages.journal(title);
+}
 
-  return <JournalCategoryContainer category={category} />;
+export default async function JournalCategoryPage(props: CategoryPageProps) {
+  return <JournalCategoryContainer category={await getCategory(props)} />;
 }

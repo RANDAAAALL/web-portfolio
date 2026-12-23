@@ -1,5 +1,4 @@
-import { journalPosts } from "./journal";
-import { formatCategoryName } from "@/lib/helper/format-category-name";
+import { journalCategories } from "./journal";
 
 export const pageIntros: Record<string, { title: string; description: string }> = {
   "/": {
@@ -25,10 +24,5 @@ export const pageIntros: Record<string, { title: string; description: string }> 
     title: "Tech Stack",
     description: "Technologies and tools I use to build modern web applications.",
   },
-  ...Object.fromEntries(
-    Object.entries(journalPosts).map(([category, posts]) => [
-      `/journal/${category}`,
-      { title: formatCategoryName(category), description: `${posts.length} photographs` },
-    ]),
-  ),
+  ...Object.fromEntries(journalCategories.map(({ href, title, description }) => [href, { title, description }])),
 };

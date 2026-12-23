@@ -1,7 +1,13 @@
-import { JournalPostsByCategory } from "../interface/journal-posts-by-category-props";
+import { formatCategoryName } from "@/lib/helper/format-category-name";
 
-// data set
-export const journalPosts: JournalPostsByCategory = {
+type JournalPost = {
+  id: number;
+  src: string;
+  alt: string;
+  preview?: boolean;
+};
+
+const journalPosts = {
   AWS_community_day_2026: [
     {
       id: 1,
@@ -163,6 +169,7 @@ export const journalPosts: JournalPostsByCategory = {
       id: 3,
       src: "/devfest_davao/devfest_davao_3.jpg",
       alt: "devfest_davao_3",
+      preview: true,
     },
     {
       id: 4,
@@ -262,4 +269,21 @@ export const journalPosts: JournalPostsByCategory = {
     { id: 6, src: "/911/911_6.jpg", alt: "911_6" },
     { id: 7, src: "/911/911_7.jpg", alt: "911_7" },
   ],
-};
+} satisfies Record<string, JournalPost[]>;
+
+type JournalSlug = keyof typeof journalPosts;
+const slugs = Object.keys(journalPosts) as JournalSlug[];
+
+export const journalCategories = slugs.map((slug) => {
+  const posts: JournalPost[] = journalPosts[slug];
+  return {
+    slug,
+    href: `/journal/${slug}`,
+    title: formatCategoryName(slug),
+    description: `${posts.length} photographs`,
+    preview: posts.find((post) => post.preview) ?? posts[0],
+    posts,
+  };
+});
+
+export type JournalCategory = (typeof journalCategories)[number];
