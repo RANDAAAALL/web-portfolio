@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
 
     const { data, error } = await getResend().emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
-      to: ["testraaa0506@gmail.com"],
+      to: ["recipient@example.invalid"],
       replyTo: payload.senderEmail,
       subject: payload.subject,
       html: renderContactEmail({
