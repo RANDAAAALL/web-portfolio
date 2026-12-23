@@ -1,4 +1,4 @@
-import type { ContactEmailProps } from "@/lib/types/contact-email-types";
+import type { ContactMessage } from "@/lib/api/contact-contract";
 
 function escapeHtml(value: string) {
   return value
@@ -9,7 +9,7 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
-export function renderContactEmail({ name, email, subject, message }: ContactEmailProps) {
+export function renderContactEmail({ name, senderEmail, subject, message }: ContactMessage) {
   return `<!doctype html>
 <html lang="en" dir="ltr">
   <head>
@@ -24,7 +24,7 @@ export function renderContactEmail({ name, email, subject, message }: ContactEma
         <td style="padding:24px;font:14px/24px Arial,sans-serif">
           <p style="font-size:18px;font-weight:bold;margin-bottom:12px">📩 You received a new message!</p>
           <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(senderEmail)}</p>
           <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
           <p><strong>Message:</strong> ${escapeHtml(message).replace(/\r\n?|\n/g, "<br>")}</p>
         </td>
