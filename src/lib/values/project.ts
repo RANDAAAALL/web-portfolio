@@ -47,7 +47,7 @@ export const projects = [
       "dstn.to Profile API",
     ],
     timeCreated: "December 14, 2025",
-    liveUrl: "https://back-benchers.app/",
+    liveUrl: "https://thebackbenchers.vercel.app",
     githubUrl: "",
     private: true,
   },
