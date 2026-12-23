@@ -1,8 +1,8 @@
-import ContactEmailTemplate from "@/components/ui/email/contact-email-template";
 import { NextResponse, type NextRequest } from "next/server";
 import { Resend } from "resend";
 import { EmailSendingGlobalLimiter, EmailSendingRouteLimiter, GLOBAL_RATE_LIMIT_KEY } from "@/lib/redis";
 import { getClientIP } from "@/lib/helper/get-client-ip";
+import { renderContactEmail } from "@/lib/helper/render-contact-email";
 
 export const runtime = "nodejs";
 
@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
       to: ["testraaa0506@gmail.com"],
       replyTo: payload.senderEmail,
       subject: payload.subject,
-      react: ContactEmailTemplate({
+      html: renderContactEmail({
         name: payload.name,
         email: payload.senderEmail,
         subject: payload.subject,
