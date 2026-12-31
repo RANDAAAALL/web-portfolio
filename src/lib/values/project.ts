@@ -1,5 +1,33 @@
 export const projects = [
   {
+    id: 12,
+    title: "MangoLeaf AI",
+    description:
+      "An offline Android app that checks mango leaves and fruit for signs of disease and offers care tips in English and Bisaya.",
+    image: "/mangoleaf-ai.webp",
+    imageAlt: "MangoLeaf AI website on a desktop monitor and the Android camera framing a mango leaf.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Bun",
+      "PWA",
+      "Serwist",
+      "Android WebView",
+      "Java",
+      "TensorFlow.js",
+      "MobileNetV3-Large",
+      "Python",
+      "SQLite",
+      "Supabase",
+    ],
+    timeCreated: "2026-07-18",
+    liveUrl: "https://mangoleafai.vercel.app/",
+    githubUrl: "https://github.com/RANDAAAALL/mangoleaf-ai",
+    private: false,
+  },
+  {
     id: 1,
     title: "Back Benchers",
     description: "A site for our Discord community with member profiles, live activity, and a photo vault.",

@@ -17,7 +17,7 @@ function ProjectEntry({ project }: { project: (typeof projects)[number] }) {
           <div className="project-frame" key={src}>
             <Image
               src={src}
-              alt={`${project.title} screenshot ${i + 1}`}
+              alt={project.imageAlt ?? `${project.title} screenshot ${i + 1}`}
               fill
               sizes={
                 images.length > 1
