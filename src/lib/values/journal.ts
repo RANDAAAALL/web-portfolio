@@ -274,12 +274,26 @@ const journalPosts = {
 type JournalSlug = keyof typeof journalPosts;
 const slugs = Object.keys(journalPosts) as JournalSlug[];
 
+// Month each album was first added to the journal.
+const publishedMonths: Record<JournalSlug, string> = {
+  AWS_community_day_2026: "2026-09",
+  build_with_ai_2026: "2026-05",
+  AWS_cloud_catchup_2026: "2026-03",
+  devfest_davao_2025: "2025-11",
+  davao_trip_before_departure: "2025-11",
+  davao_trip_vitro: "2025-11",
+  davao_trip_vikings: "2025-11",
+  davao_trip_jairosoft: "2025-11",
+  davao_trip_911: "2025-11",
+};
+
 export const journalCategories = slugs.map((slug) => {
   const posts: JournalPost[] = journalPosts[slug];
   return {
     slug,
     href: `/journal/${slug}`,
     title: formatCategoryName(slug),
+    publishedMonth: publishedMonths[slug],
     description: `${posts.length} photographs`,
     preview: posts.find((post) => post.preview) ?? posts[0],
     posts,

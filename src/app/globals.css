@@ -403,7 +403,8 @@ body::before {
   letter-spacing: -0.35px;
   text-wrap: balance;
 }
-.project-heading time {
+.project-heading time,
+.journal-meta {
   flex-shrink: 0;
   font-size: 12px;
   font-weight: 400;
@@ -475,6 +476,12 @@ body::before {
   margin-bottom: 28px;
   border-bottom: 1px solid #202020;
 }
+.journal-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
 .journal-entry .item-title {
   display: flex;
   align-items: baseline;
@@ -483,6 +490,16 @@ body::before {
 .journal-entry .item-title svg {
   flex-shrink: 0;
   color: #929292;
+}
+.journal-meta,
+.journal-count {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.journal-count {
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
 }
 .journal-preview {
   position: relative;
@@ -521,9 +538,6 @@ body::before {
   }
   .journal-entry {
     grid-template-columns: fit-content(50%) minmax(0, 1fr);
-  }
-  .journal-entry > div:first-child {
-    overflow-wrap: anywhere;
   }
   .journal-preview {
     justify-self: end;
@@ -832,20 +846,27 @@ body::before {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
-  .journal-entry {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-  }
+  .journal-entry,
   .project-entry {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     padding-bottom: 24px;
     margin-bottom: 24px;
   }
+  .journal-summary {
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: 12px;
+  }
+  .journal-entry .item-title {
+    line-height: 24px;
+  }
   .project-entry {
     grid-template-rows: auto;
     row-gap: 8px;
   }
+  .journal-preview,
   .project-media {
     grid-row: 1;
   }
