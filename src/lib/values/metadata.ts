@@ -82,7 +82,6 @@ export const pageMetadata = {
   }),
   techStack: {
     title: "Tech Stack",
-    description:
-      "Explore the technologies and tools I use to build modern web applications. From frontend frameworks to backend services, discover my tech stack and how I leverage it to create impactful digital experiences.",
+    description: "The tools and practices I use to build, test, and deploy web applications.",
   },
 };

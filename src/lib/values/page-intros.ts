@@ -20,9 +20,6 @@ export const pageIntros: PageIntros = {
       "A collection of certifications I've earned, highlighting my skills, professional development, and commitment to continuous learning.",
   },
   "/journal": pageMetadata.journal(),
-  "/tech-stack": {
-    title: pageMetadata.techStack.title,
-    description: "Technologies and tools I use to build modern web applications.",
-  },
+  "/tech-stack": pageMetadata.techStack,
   ...Object.fromEntries(journalCategories.map(({ href, title, description }) => [href, { title, description }])),
 };
