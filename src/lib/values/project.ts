@@ -4,7 +4,7 @@ export const projects = [
     title: "Back Benchers",
     description:
       "Back Benchers is a website for our Discord community of students, developers, gamers, and creators. Visitors can browse member profiles, see what members are playing or listening to, discover who helps build the website, and explore community photos in the Vault.",
-    image: "/back-benchers.png",
+    image: "/back-benchers.webp",
     technologies: [
       "Next.js",
       "React",
@@ -30,7 +30,7 @@ export const projects = [
     title: "Abante Clothing",
     description:
       "A full-stack e-commerce web application built with Next.js, designed as the final project for IM-101. The platform includes basic SEO best practices, user authentication, custom payment, customer and an admin dashboard.",
-    image: "/abante-clothing.png",
+    image: "/abante-clothing.webp",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -57,7 +57,7 @@ export const projects = [
     title: "Mobile Quiz App",
     description:
       "A full-stack programming quiz app built with React Native Expo and powered by Firebase, designed as the final project for ADV-102. The application allow users to upload profile pictures, track scores, view leaderboard rankings, and review quiz history in real time.",
-    image: ["/quiz-app.png", "/quiz-app-leaderboard.png"],
+    image: ["/quiz-app.webp", "/quiz-app-leaderboard.webp"],
     technologies: [
       "React Native Expo",
       "Typescript",
@@ -76,7 +76,7 @@ export const projects = [
     id: 4,
     title: "Personal Portfolio",
     description: "A personal portfolio website that showcases my projects, skills, and experience as a web developer.",
-    image: "/personal-portfolio-v3.png",
+    image: "/personal-portfolio-v3.webp",
     technologies: ["Next.js", "Typescript", "TailwindCSS", "Bun", "Resend API", "REST API", "React-Hot-Toast"],
     timeCreated: "October 3, 2025",
     githubUrl: "https://github.com/RANDAAAALL/web-portfolio",
@@ -87,7 +87,7 @@ export const projects = [
     title: "Speedtyping test",
     description:
       "A speed typing test built with native web technologies. The app challenges users with a static word list, measuring typing speed and accuracy in real time without the use of external frameworks.",
-    image: "/speedtyping-test.png",
+    image: "/speedtyping-test.webp",
     technologies: ["HTML", "CSS", "Javascript"],
     timeCreated: "December 24, 2023",
     liveUrl: "https://randaaaall.github.io/speed-typing-test/",
@@ -99,7 +99,7 @@ export const projects = [
     title: "BackBenchers bot",
     description:
       "A 24/7 AI-powered Discord assistant using TypeScript and Bun, implementing a multi-model failover system with Gemini AI and OpenRouter to ensure 100% uptime and bypass API rate limits.",
-    image: "/discord-bot.png",
+    image: "/discord-bot.webp",
     technologies: [
       "Typescript",
       "Discord.js",
@@ -120,7 +120,7 @@ export const projects = [
     title: "Digital Clock",
     description:
       "A real-time digital clock built with native web technologies, designed to display the current time in the Philippines accurately and continuously without relying on external libraries.",
-    image: "/digital-clock.png",
+    image: "/digital-clock.webp",
     technologies: ["HTML", "Internal CSS", "Javascript"],
     timeCreated: "December 18, 2023",
     liveUrl: "https://randaaaall.github.io/Digital-Clock/",
@@ -132,7 +132,7 @@ export const projects = [
     title: "Medical Appointment System",
     description:
       "A medical appointment system GUI that allows adding, updating, and deleting patient records, including details such as name, age, gender, location, phone number, and appointment time.",
-    image: "/medical-appointment-system.png",
+    image: "/medical-appointment-system.webp",
     technologies: ["Java", "Java Swing"],
     timeCreated: "2023",
     githubUrl: "https://github.com/RANDAAAALL/medical-appointment-system",
@@ -143,7 +143,7 @@ export const projects = [
     title: "Car Rental System",
     description:
       "A car rental system GUI with user registration and login functionality, enabling the management of car and customer information. The system allows adding, updating, and deleting records while also checking car rental availability.",
-    image: "/car-rental-system.png",
+    image: "/car-rental-system.webp",
     technologies: ["Java", "Java Swing"],
     timeCreated: "2023",
     githubUrl: "https://github.com/RANDAAAALL/car-rental-system",
@@ -154,7 +154,7 @@ export const projects = [
     title: "CLI Quiz App",
     description:
       "A simple static command-line quiz game developed as a final project, featuring predefined questions and answers to test basic knowledge in an interactive way.",
-    image: "/cli-quiz-app.png",
+    image: "/cli-quiz-app.webp",
     technologies: ["C++"],
     timeCreated: "December 17, 2023",
     githubUrl: "https://github.com/RANDAAAALL/1st_Sem_QuizGameFinalProject",
@@ -165,7 +165,7 @@ export const projects = [
     title: "Restaurant Management System",
     description:
       "A restaurant management system GUI built with Java Swing featuring both admin and customer panels. The system allows uploading food images, adding order items to a cart, managing orders, and generating receipts through an interactive graphical user interface.",
-    image: "/restaurant-management-system.png",
+    image: "/restaurant-management-system.webp",
     technologies: ["Java", "Java Swing", "Mysql JDBC Driver", "Mysql"],
     timeCreated: "2023",
     githubUrl: "https://github.com/RANDAAAALL/restaurant-management-system",
