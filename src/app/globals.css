@@ -268,6 +268,7 @@ body::before {
 }
 .page-intro p {
   color: #a0a0a0;
+  font-size: 13px;
   line-height: 22px;
   text-wrap: pretty;
 }
@@ -322,7 +323,7 @@ body::before {
   font-weight: 600;
 }
 .item-title {
-  font-size: 14px;
+  font-size: 13px;
   line-height: 21px;
   font-weight: 600;
   color: #e5e5e5;
@@ -335,7 +336,7 @@ body::before {
 }
 
 .item-description {
-  font-size: 13px;
+  font-size: 12px;
   line-height: 22px;
   text-align: justify;
   color: #a0a0a0;
@@ -362,7 +363,7 @@ body::before {
 }
 .experience-date {
   color: #929292;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 22px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -399,7 +400,7 @@ body::before {
 }
 .closing-note p {
   color: #a0a0a0;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 22px;
 }
 .project-entry {
@@ -544,10 +545,10 @@ body::before {
 .gallery-trigger .item-title {
   display: block;
   margin-top: 10px;
-  font-size: 13px;
 }
 .gallery-trigger .item-meta {
   display: block;
+  font-weight: 400;
 }
 .gallery-viewport {
   overflow: hidden;
@@ -613,9 +614,6 @@ body::before {
   color: #929292;
   margin-top: 3px;
   flex-shrink: 0;
-}
-.stack-item .item-title {
-  font-size: 13px;
 }
 .portfolio-footer {
   margin-top: 64px;

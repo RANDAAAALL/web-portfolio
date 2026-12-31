@@ -14,7 +14,7 @@ function GalleryViewer({ items, startIndex }: { items: GalleryItem[]; startIndex
 
   return (
     <div onKeyDown={handleKeyDown}>
-      <DialogTitle className="pr-8 text-sm leading-6">{items[index].title}</DialogTitle>
+      <DialogTitle className="pr-8 text-[13px] leading-6">{items[index].title}</DialogTitle>
       <DialogDescription className="sr-only">
         Image viewer. Use the left and right arrow keys to browse. Press Escape to close.
       </DialogDescription>

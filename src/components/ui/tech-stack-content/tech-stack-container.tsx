@@ -3,7 +3,7 @@ import { techStack } from "@/lib/values/tech-stack";
 import type { LucideIcon } from "lucide-react";
 
 function StackIcon({ icon: Icon }: { icon: LucideIcon | { path: string; viewBox?: string } }) {
-  const size = 16;
+  const size = 14;
   if (!("path" in Icon)) return <Icon size={size} aria-hidden="true" />;
 
   return (
