@@ -1,9 +1,9 @@
 export const experiences = [
   {
-    period: "2023 — Present",
-    title: "Freelance Web Developer",
-    company: "Self-Employed / Commission-Based Projects",
+    period: "September 2024 - Present",
+    title: "Freelance Software Developer",
+    company: "Self-Employed",
     description:
-      "Worked on commission-based projects for clients, delivering customized websites and web applications. Focused on building responsive layouts, implementing interactive features, and ensuring usability according to client requirements.",
+      "I build and maintain full-stack web applications using Next.js, React, and TypeScript. My work includes developing RESTful APIs, integrating databases, and optimizing application performance through caching. I work directly with clients throughout the development process, from gathering requirements to deployment and maintenance.",
   },
 ];

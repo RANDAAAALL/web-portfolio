@@ -350,7 +350,7 @@ body::before {
 }
 .experience-row {
   display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   gap: 24px;
   padding-block: 5px 24px;
 }
